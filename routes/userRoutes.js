@@ -79,15 +79,15 @@ router.route('/login')
 
         // 사용자 확인
         try {
-                let sql = `select * from user where userid='${userid}' and passwd=password('${passwd}')`;
-                let [rows] = await dbConn.query(sql);
+                let sql = 'select * from user where userid = ? and passwd = password(?)';
+                let [rows] = await dbConn.query(sql, [userid, passwd]);
                 if( rows.length == 0 ) {
                     console.error('로그인 오류');
                     return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
                 }
                 console.log('사용자 로그인:', userid);
                 let name = rows[0].name;
-                req.session.userid = userid;
+                req.session.userid = rows[0].userid;
                 req.session.name = name;
                 return res.redirect('/board/list');
             } catch(err) {
