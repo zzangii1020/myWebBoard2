@@ -77,6 +77,9 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 받기
 router.route('/view/:idx')
 .get(async (req, res)=>{
     let idx = req.params.idx;
+    // 글 목록에서 전달한 페이지 번호 (없거나 잘못된 값이면 첫 페이지)
+    const requestedPage = typeof req.query.page === 'string' && /^\d+$/.test(req.query.page) ? Number(req.query.page) : 0;
+    const page = Number.isSafeInteger(requestedPage) ? requestedPage : 0;
     // db 연결
     let dbConn = require('../db/dbConnect');
 
@@ -92,7 +95,7 @@ router.route('/view/:idx')
         // 줄바꿈 처리
         rows[0].content = nl2br(rows[0].content);
 
-        return res.render('view', { row: rows[0] });
+        return res.render('view', { row: rows[0], page: page });
     } catch(err) {
         console.error(`${idx} 글번호 조회 오류:`, err);
         return res.status(400).send('글 조회 오류');
