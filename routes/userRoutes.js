@@ -1,3 +1,4 @@
+
 // express module 불러오기
 const express = require('express');
 
@@ -11,6 +12,53 @@ router.route('/reg')
     })
     .post(async (req, res) => {
 
+        const {userid, passwd, name, email} = req.body;
+
+        // 필수 입력값 확인
+        if (!userid || !passwd || !name || !email) {
+            return res.status(400).send('필수값이 입력되지 않았습니다.');
+        }
+
+        // mysql 모듈 불러오기
+        const dbConn = require('../db/dbConnect');
+
+        // 아이디 중복 여부 확인
+        try {
+            let sql = 'select * from user where userid = ?';
+            let [rows] = await dbConn.query(sql, [userid]);
+
+            if (rows.length > 0) {
+                console.error('중복 아이디');
+
+                return res.render('register_res', {
+                    error: true,
+                    msg: '이미 사용중인 아이디 입니다.'
+                });
+            }
+
+        } catch (err) {
+            console.error('쿼리 실행 오류:', err);
+            return res.status(400).send('쿼리 실행 오류');
+        }
+
+        // 사용자 추가
+        try {
+            let sql = 'insert into user values(?, password(?), ?, ?, now())';
+            let [results] = await dbConn.query(sql, [
+                userid, passwd, name, email
+            ]);
+
+            console.log('사용자 등록 성공:', results);
+
+            return res.render('register_res', {
+                error: false,
+                name: name
+            });
+
+        } catch (err) {
+            console.error('쿼리 실행 오류:', err);
+            return res.status(400).send('쿼리 실행 오류');
+        }
     });
 
-    module.exports = router;
+module.exports = router;
