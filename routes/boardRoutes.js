@@ -4,6 +4,11 @@ const express = require('express');
 // 라우터 생성
 const router = express.Router();
 
+// 게시판 기본 경로 접속
+router.get('/', (req, res)=>{
+    return res.redirect('/board/list');
+});
+
 // 라우팅 설정
 router.route('/write')
     .get((req, res) => {
