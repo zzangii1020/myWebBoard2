@@ -89,7 +89,7 @@ router.route('/login')
                 let name = rows[0].name;
                 req.session.userid = userid;
                 req.session.name = name;
-                return res.render('login_res', {error: false, name: name});
+                return res.redirect('/board/list');
             } catch(err) {
                 console.error('쿼리 실행 오류:', err);
                 return res.status(400).send('쿼리 실행 오류');
