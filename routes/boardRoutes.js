@@ -145,7 +145,7 @@ router.route('/edit/:idx')
         if (results.affectedRows === 0) {
             return res.status(403).send('수정할 수 있는 글이 없거나 내용이 변경되지 않았습니다.');
         }
-        return res.render('edit_res', {error:false});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('업데이트 쿼리 실행 오류:', err);
         return res.render('edit_res', {error:true});
@@ -166,7 +166,7 @@ router.route('/del/:idx')
         if (results.affectedRows === 0) {
             return res.status(403).send('삭제할 수 있는 글이 없습니다.');
         }
-        return res.render('del_res', {error:false});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('삭제 쿼리 실행 오류:', err);
         return res.render('del_res', {error:true});
