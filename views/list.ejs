@@ -1,53 +1,62 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <style>
+        table { width: 600px; max-width: 100%; }
+        form { margin: 12px 0; }
+        th, td { padding: 5px; text-align: left; }
+    </style>
 </head>
-<style>
-    table { width: 600px; }
-</style>
 <body>
     <h1>게시판</h1>
+    <p><%= name || userid %>님 환영합니다. (<%= userid %>)</p>
+    <form action="/users/logout" method="post">
+        <input type="hidden" name="actionToken" value="<%= actionToken %>">
+        <button type="submit">로그아웃</button>
+    </form>
+
+    <form action="/board/list" method="get">
+        <select name="type" aria-label="검색 기준">
+            <option value="title" <%= search.type === 'title' ? 'selected' : '' %>>제목</option>
+            <option value="content" <%= search.type === 'content' ? 'selected' : '' %>>내용</option>
+            <option value="userid" <%= search.type === 'userid' ? 'selected' : '' %>>작성자</option>
+        </select>
+        <input type="search" name="q" value="<%= search.q %>" maxlength="100" placeholder="검색어 입력" aria-label="검색어">
+        <button type="submit">검색</button>
+        <a href="/board/list">[전체 목록]</a>
+    </form>
+    <% if (search.q) { %>
+        <p>검색 결과: <%= totalCount %>건</p>
+    <% } %>
     <table>
         <tr>
             <th>글번호</th>
             <th>작성자</th>
-            <th>제 목</th>
+            <th>제목</th>
             <th>작성일</th>
             <th>조회</th>
         </tr>
-        <% for(let i = 0 ; i < rows.length ; i++ ) {
-            let row = rows[i];
-        %>
+        <% if (!rows.length) { %>
+            <tr><td colspan="5">게시글이 없습니다.</td></tr>
+        <% } %>
+        <% for (const row of rows) { %>
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>?page=<%= Number(page) %>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %><%= detailQuery %>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
         <% } %>
     </table>
-    <%
-        let prev = Number(page)-1;
-        let next = Number(page)+1;
-    %>
     <table>
         <tr>
-            <td width="33%">
-                <% if( prev >= 0 ) { %>
-                <a href="/board/list/<%= prev %>">[이전]</a>
-                <% } %>
-            </td>
-            <td></td>
-            <td width="33%">
-                <% if( next < totalPage ) { %>
-                <a href="/board/list/<%= next %>">[다음]</a>
-                <% } %>
-            </td>
+            <td width="33%"><% if (prevUrl) { %><a href="<%= prevUrl %>">[이전]</a><% } %></td>
+            <td><%= totalPage ? page + 1 : 0 %> / <%= totalPage %></td>
+            <td width="33%"><% if (nextUrl) { %><a href="<%= nextUrl %>">[다음]</a><% } %></td>
         </tr>
     </table>
     <a href="/board/write">[글쓰기]</a>

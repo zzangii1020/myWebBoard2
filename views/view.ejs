@@ -40,8 +40,37 @@
         </tr>
         <% } %>
         <tr>
-             <td colspan="2"><a href="<%= page === 0 ? '/board/list' : '/board/list/' + page %>">[목록]</a></td>
+             <td colspan="2"><a href="<%= returnUrl %>">[목록]</a></td>
         </tr>
     </table>
+    <hr>
+    <section id="comments">
+        <h2>댓글 (<%= comments.length %>)</h2>
+        <% if (commentError) { %>
+            <p>댓글 기능을 사용할 수 없습니다. 댓글 테이블 및 DB 연결을 확인해 주세요.</p>
+        <% } else { %>
+            <% if (!comments.length) { %><p>아직 댓글이 없습니다.</p><% } %>
+            <% for (const comment of comments) { %>
+                <div style="border-bottom: 1px solid #ccc; padding: 8px 0; max-width: 500px;">
+                    <strong><%= comment.userid %></strong>
+                    <small><%= comment.reg_date %></small>
+                    <p style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= comment.content %></p>
+                    <% if (comment.userid === userid) { %>
+                    <form action="/board/view/<%= row.idx %>/comments/<%= comment.id %>/delete<%= detailQuery %>" method="post" onsubmit="return confirm('댓글을 삭제하시겠습니까?')">
+                        <input type="hidden" name="actionToken" value="<%= actionToken %>">
+                        <button type="submit">댓글 삭제</button>
+                    </form>
+                    <% } %>
+                </div>
+            <% } %>
+            <form action="/board/view/<%= row.idx %>/comments<%= detailQuery %>" method="post">
+                <input type="hidden" name="actionToken" value="<%= actionToken %>">
+                <p>작성자: <%= userid %></p>
+                <textarea name="content" rows="4" cols="40" maxlength="1000" placeholder="댓글을 입력하세요." required></textarea>
+                <br>
+                <button type="submit">댓글 등록</button>
+            </form>
+        <% } %>
+    </section>
 </body>
 </html>
