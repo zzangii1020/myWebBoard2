@@ -12,6 +12,9 @@ function requireLogin(req, res, next) {
     next();
 }
 
+// 모든 게시판 경로에 세션 로그인 확인 적용
+router.use(requireLogin);
+
 // 글 작성자 확인 (수정/삭제 GET, POST 공통)
 async function requireOwner(req, res, next) {
     if (!/^\d+$/.test(req.params.idx)) {
@@ -36,7 +39,6 @@ async function requireOwner(req, res, next) {
 
 // 라우팅 설정
 router.route('/write')
-    .all(requireLogin)
     .get((req, res) => {
         res.render('write', {userid: req.session.userid});
     })
@@ -136,7 +138,7 @@ router.route('/view/:idx')
 });
 //글 수정
 router.route('/edit/:idx')
-.all(requireLogin, requireOwner)
+.all(requireOwner)
 .get((req, res)=>{
     return res.render('edit', { row: req.boardRow });
 })
@@ -161,7 +163,7 @@ router.route('/edit/:idx')
 });
 // 글 삭제
 router.route('/del/:idx')
-.all(requireLogin, requireOwner)
+.all(requireOwner)
 .get((req, res)=>{
     return res.render('del');
 })
