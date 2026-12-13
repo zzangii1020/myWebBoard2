@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게시판 | My Web Board</title>
+    <title>게시판 | 삼육마당</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <header class="site-header">
-        <div class="header-inner"><a class="brand" href="/">My Web Board</a></div>
+        <div class="header-inner"><a class="brand" href="/">삼육마당</a></div>
     </header>
     <main class="container ">
         <section class="panel">
             <div class="page-top">
-                <div><h1>게시판</h1><p class="muted"><%= name || userid %>님 환영합니다. (<%= userid %>)</p></div>
+                <div><h1>자유게시판</h1><p class="muted"><%= name || userid %>님 환영합니다. (<%= userid %>)</p></div>
                 <form action="/users/logout" method="post">
                     <input type="hidden" name="actionToken" value="<%= actionToken %>">
                     <button type="submit" class="btn secondary">로그아웃</button>
@@ -59,6 +59,6 @@
             <div class="actions"><a class="btn primary" href="/board/write">글쓰기</a></div>
         </section>
     </main>
-    <footer class="site-footer">My Web Board</footer>
+    <footer class="site-footer">삼육마당</footer>
 </body>
 </html>
