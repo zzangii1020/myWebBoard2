@@ -4,6 +4,8 @@ const express = require('express');
 
 // path 모듈
 const path = require('path');
+//crypto모듈
+const crypto = require('crypto');
 
 // 서버 생성
 const app = express();
@@ -22,12 +24,25 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-//바디ㅏ서
+//바디파서
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 
+// 세션 설정
+const session = require('express-session');
+app.use( session({
+    secret: crypto.randomBytes(32).toString('hex'),
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        maxAge: 1000*60*60*24
+    }
+}));
+
+
 // 라우터 미들웨이
 app.use('/users', require('./routes/userRoutes'));
+app.use('/board', require('./routes/boardRoutes'));
 
 
 // 서버 실행
