@@ -29,14 +29,16 @@
         </tr>
         <tr>
             <td>내용</td>
-            <td><%- row.content %></td>
+            <td style="white-space: pre-wrap;"><%= row.content %></td>
         </tr>
     </table>
     <table>
+        <% if (isOwner) { %>
         <tr>
              <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
              <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
         </tr>
+        <% } %>
         <tr>
              <td colspan="2"><a href="<%= page === 0 ? '/board/list' : '/board/list/' + page %>">[목록]</a></td>
         </tr>
