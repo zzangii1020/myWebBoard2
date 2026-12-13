@@ -96,6 +96,22 @@ router.route('/login')
             }
     });
 
+// 로그아웃: 세션을 삭제하고 로그인 페이지로 이동
+router.post('/logout', (req, res)=>{
+    if (!req.session?.userid) return res.redirect('/users/login');
+    if (!req.session.boardActionToken || req.body?.actionToken !== req.session.boardActionToken) {
+        return res.status(403).send('잘못된 요청입니다. 페이지를 새로고침해 주세요.');
+    }
+    req.session.destroy(err => {
+        if (err) {
+            console.error('로그아웃 오류:', err);
+            return res.status(500).send('로그아웃 오류');
+        }
+        res.clearCookie('connect.sid');
+        return res.redirect(303, '/users/login');
+    });
+});
+
 router.route('/info')
     .get((req, res) => {
         // 세션에서 인증 정보 얻기
