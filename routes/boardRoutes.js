@@ -120,6 +120,14 @@ router.route('/view/:idx')
         let [rows] = await dbConn.query(sql, [idx]);
         if( rows.length == 0 ) return res.status(400).send('글이 존재하지 않습니다.');
         const isOwner = !!req.session?.userid && rows[0].userid === req.session.userid;
+
+        // 글 작성자가 아닌 경우에만 조회수 증가
+        if (!isOwner) {
+            await dbConn.query('update board set hit = coalesce(hit, 0) + 1 where idx = ?', [idx]);
+            [rows] = await dbConn.query(sql, [idx]);
+            if (rows.length === 0) return res.status(404).send('글이 존재하지 않습니다.');
+        }
+
         return res.render('view', { row: rows[0], page: page, isOwner: isOwner });
     } catch(err) {
         console.error(`${idx} 글번호 조회 오류:`, err);
