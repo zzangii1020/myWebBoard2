@@ -13,10 +13,6 @@ const app = express();
 // 포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req, res) => {
-    res.status(200);
-    res.send('myWebBoard');
-});
 app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'));
 
@@ -39,6 +35,15 @@ app.use( session({
     }
 }));
 
+
+// 메인 페이지 접속
+app.get('/', (req, res)=>{
+    if( req.session.userid ) {
+        return res.redirect('/board/list');
+    } else {
+        return res.redirect('/users/login');
+    }
+});
 
 // 라우터 미들웨이
 app.use('/users', require('./routes/userRoutes'));
