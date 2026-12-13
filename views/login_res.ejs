@@ -1,21 +1,28 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>로그인</title>
+    <title>로그인 | My Web Board</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>로그인</h1>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">My Web Board</a></div>
+    </header>
+    <main class="container narrow result">
+        <section class="panel">
+            <h1>로그인</h1>
 
     <% if (error) { %>
-        <p><%= msg %></p>
-        <button onclick="history.go(-1)">이전으로</button>
+        <p class="notice danger-notice"><%= msg %></p>
+        <button type="button" class="btn secondary" onclick="history.go(-1)">이전으로</button>
     <% } else { %>
-        <p><%= name %>님, 방문을 환영합니다!</p>
-        <button onclick="location.href='/users/info'">정보확인</button>
+        <p class="notice success-notice"><%= name %>님, 방문을 환영합니다!</p>
+        <button type="button" class="btn primary" onclick="location.href='/users/info'">정보확인</button>
     <% } %>
-
+        </section>
+    </main>
+    <footer class="site-footer">My Web Board</footer>
 </body>
 </html>

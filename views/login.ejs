@@ -1,32 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>로그인</title>
+    <title>로그인 | My Web Board</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>로그인</h1>
-
-    <form name="login" action="" method="post">
-        <table>
-            <tr>
-                <td>아이디</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
-            </tr>
-            <tr>
-                <td>암호</td>
-                <td><input type="password" name="passwd" placeholder="암호 입력" required></td>
-            </tr>
-            
-            <tr>
-                <td colspan="2">
-                    <input type="reset" value="초기화">
-                    <input type="submit" value="로그인">
-                </td>
-            </tr>
-        </table>
-    </form>
-    <a href="/users/reg">[회원가입]</a>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">My Web Board</a></div>
+    </header>
+    <main class="container narrow">
+        <section class="panel">
+            <h1>로그인</h1>
+            <p class="muted intro">게시판 서비스를 이용하려면 로그인해 주세요.</p>
+            <form name="login" action="" method="post" class="stack-form">
+                <label for="userid">아이디</label>
+                <input id="userid" type="text" name="userid" placeholder="아이디 입력" autocomplete="username" required>
+                <label for="passwd">비밀번호</label>
+                <input id="passwd" type="password" name="passwd" placeholder="비밀번호 입력" autocomplete="current-password" required>
+                <div class="actions"><button type="reset" class="btn secondary">초기화</button><button type="submit" class="btn primary">로그인</button></div>
+            </form>
+            <p class="auth-link">아직 계정이 없으신가요? <a href="/users/reg">회원가입</a></p>
+        </section>
+    </main>
+    <footer class="site-footer">My Web Board</footer>
 </body>
 </html>

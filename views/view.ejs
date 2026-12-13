@@ -1,76 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글보기</title>
+    <title>글보기 | My Web Board</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<style>
-    table { width: 500px; }
-</style>
 <body>
-    <h1>글보기</h1>
-    <table>
-        <tr>
-            <td>작성자</td>
-            <td><%= row.userid %></td>
-        </tr>
-        <tr>
-            <td>제목</td>
-            <td><%= row.title %></td>
-        </tr>
-        <tr>
-            <td>작성일</td>
-            <td><%= row.reg_date %></td>
-        </tr>
-        <tr>
-            <td>조회</td>
-            <td><%= row.hit %></td>
-        </tr>
-        <tr>
-            <td>내용</td>
-            <td style="white-space: pre-wrap;"><%= row.content %></td>
-        </tr>
-    </table>
-    <table>
-        <% if (isOwner) { %>
-        <tr>
-             <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
-             <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
-        </tr>
-        <% } %>
-        <tr>
-             <td colspan="2"><a href="<%= returnUrl %>">[목록]</a></td>
-        </tr>
-    </table>
-    <hr>
-    <section id="comments">
-        <h2>댓글 (<%= comments.length %>)</h2>
-        <% if (commentError) { %>
-            <p>댓글 기능을 사용할 수 없습니다. 댓글 테이블 및 DB 연결을 확인해 주세요.</p>
-        <% } else { %>
-            <% if (!comments.length) { %><p>아직 댓글이 없습니다.</p><% } %>
-            <% for (const comment of comments) { %>
-                <div style="border-bottom: 1px solid #ccc; padding: 8px 0; max-width: 500px;">
-                    <strong><%= comment.userid %></strong>
-                    <small><%= comment.reg_date %></small>
-                    <p style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= comment.content %></p>
-                    <% if (comment.userid === userid) { %>
-                    <form action="/board/view/<%= row.idx %>/comments/<%= comment.id %>/delete<%= detailQuery %>" method="post" onsubmit="return confirm('댓글을 삭제하시겠습니까?')">
-                        <input type="hidden" name="actionToken" value="<%= actionToken %>">
-                        <button type="submit">댓글 삭제</button>
-                    </form>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">My Web Board</a></div>
+    </header>
+    <main class="container ">
+        <section class="panel">
+            <article>
+                <p class="eyebrow">글보기</p>
+                <h1 class="detail-title"><%= row.title %></h1>
+                <div class="post-meta"><span>작성자: <%= row.userid %></span><span>작성일: <%= row.reg_date %></span><span>조회: <%= row.hit %></span></div>
+                <div class="post-content"><%= row.content %></div>
+                <div class="actions">
+                    <a class="btn secondary" href="<%= returnUrl %>">목록</a>
+                    <% if (isOwner) { %>
+                        <a class="btn primary" href="/board/edit/<%= row.idx %>">수정</a>
+                        <a class="btn danger" href="/board/del/<%= row.idx %>">삭제</a>
                     <% } %>
                 </div>
-            <% } %>
-            <form action="/board/view/<%= row.idx %>/comments<%= detailQuery %>" method="post">
-                <input type="hidden" name="actionToken" value="<%= actionToken %>">
-                <p>작성자: <%= userid %></p>
-                <textarea name="content" rows="4" cols="40" maxlength="1000" placeholder="댓글을 입력하세요." required></textarea>
-                <br>
-                <button type="submit">댓글 등록</button>
-            </form>
-        <% } %>
-    </section>
+            </article>
+            <section id="comments" class="comments-section">
+                <h2>댓글 (<%= comments.length %>)</h2>
+                <% if (commentError) { %>
+                    <p class="notice danger-notice">댓글 기능을 사용할 수 없습니다. 댓글 테이블 및 DB 연결을 확인해 주세요.</p>
+                <% } else { %>
+                    <% if (!comments.length) { %><p class="muted">아직 댓글이 없습니다.</p><% } %>
+                    <% for (const comment of comments) { %>
+                        <div class="comment">
+                            <div class="comment-meta"><strong><%= comment.userid %></strong><small><%= comment.reg_date %></small></div>
+                            <p class="comment-content"><%= comment.content %></p>
+                            <% if (comment.userid === userid) { %>
+                            <form action="/board/view/<%= row.idx %>/comments/<%= comment.id %>/delete<%= detailQuery %>" method="post" onsubmit="return confirm('댓글을 삭제하시겠습니까?')">
+                                <input type="hidden" name="actionToken" value="<%= actionToken %>">
+                                <button class="btn danger-outline small" type="submit">댓글 삭제</button>
+                            </form>
+                            <% } %>
+                        </div>
+                    <% } %>
+                    <form class="stack-form comment-form" action="/board/view/<%= row.idx %>/comments<%= detailQuery %>" method="post">
+                        <input type="hidden" name="actionToken" value="<%= actionToken %>">
+                        <label for="comment-content">작성자: <%= userid %></label>
+                        <textarea id="comment-content" name="content" rows="4" maxlength="1000" placeholder="댓글을 입력하세요." required></textarea>
+                        <div class="actions"><button type="submit" class="btn primary">댓글 등록</button></div>
+                    </form>
+                <% } %>
+            </section>
+        </section>
+    </main>
+    <footer class="site-footer">My Web Board</footer>
 </body>
 </html>

@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글삭제</title>
+    <title>글삭제 | My Web Board</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글삭제</h1>
-    <form name="del" action="" method="post">
-        <p>정말 삭제하시겠습니까?</p>
-        <input type="reset" onclick="history.go(-1)" value="취소">
-        <input type="submit" value="삭제">
-    </form>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">My Web Board</a></div>
+    </header>
+    <main class="container narrow">
+        <section class="panel">
+            <h1>글삭제</h1>
+            <div class="notice danger-notice">정말 삭제하시겠습니까? 삭제한 게시글은 되돌릴 수 없습니다.</div>
+            <form name="del" action="" method="post">
+                <div class="actions"><button type="button" class="btn secondary" onclick="history.go(-1)">취소</button><button type="submit" class="btn danger">삭제</button></div>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">My Web Board</footer>
 </body>
 </html>
